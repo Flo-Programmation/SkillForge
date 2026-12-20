@@ -22,21 +22,21 @@ Pas d'installation, pas de compte, pas de connexion obligatoire. Un seul fichier
 - Affichage minimaliste : favoris en haut, liste compacte avec recherche et menu d'actions
 - Série de jours, calendrier, jours de repos (flocon) qui ne cassent pas la série
 - Chrono de session, mode concentration, notes par session
-- Statistiques, carte d'activité sur 26 semaines, bilan hebdomadaire
+- Statistiques : anneau d'objectif hebdomadaire, temps par jour et par domaine, carte d'activité sur 26 semaines
+- Bilan hebdomadaire : verdict de la semaine, intensité jour par jour, comparaison avec la semaine précédente, podium des plateformes
+- Progression par domaine avec radar d'équilibre sur 30 jours
+- Paliers de série (Étincelle, Braise, Flamme… jusqu'à Légende)
 - Défi de la semaine, suggestions du jour
-- Mémos rangés en dossiers, éditeur de texte (titres, gras, couleurs, surlignage, listes, citations, blocs de code, liens), enregistrement automatique
+- Mémos rangés en dossiers (glisser-déposer), éditeur de texte avec titres, couleurs, surlignage, listes, cases à cocher, citations, code, liens, modèles de fiche et raccourcis façon Markdown, enregistrement automatique
 - Révision espacée des fiches « À retenir » (1, 3, 7, 21 jours) et date de rappel au choix
 - Rappel quotidien de pratique avec notification du navigateur
-- Veille générale mise à jour toute seule (Franceinfo, Next, Numerama, Le Monde Informatique, Korben, CERT-FR, ZATAZ, Journal du hacker, Hacker News), avec un badge discret pour les nouveautés
 - Paramètres rangés par onglets
 - Sauvegarde en fichier `.json` pour changer d'appareil
 - Responsive (ordinateur, tablette, téléphone), raccourcis clavier
 
 ## Tes données
 
-Tout est enregistré dans le stockage local de ton navigateur (`localStorage`). Ta progression n'est envoyée nulle part : pas de compte, pas de cookie, pas de traceur, pas de mesure d'audience, police d'écriture intégrée au fichier.
-
-La veille charge des actualités via [rss2json.com](https://rss2json.com) et l'API de Hacker News, qui voient ton adresse IP. Tu peux la couper dans **Paramètres > Veille**.
+Tout est enregistré dans le stockage local de ton navigateur (`localStorage`). Rien n'est envoyé sur Internet : pas de compte, pas de cookie, pas de traceur, pas de mesure d'audience, police d'écriture intégrée au fichier.
 
 Si tu vides les données de ton navigateur, ta progression disparaît. Pense à faire **Paramètres > Mes données > Télécharger** de temps en temps.
 
