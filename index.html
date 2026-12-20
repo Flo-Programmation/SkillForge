@@ -149,7 +149,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 .sr{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
 .mbox .sr{margin:0}
 .tb[data-ed]:hover,.tb[data-pin]:hover{background:#eef3fc;color:#1d5fd1}.tb.on{color:#ea580c;background:#fff1e0}
-.pf.pin{border-color:#f5b87a}.stat{font-size:11.5px;color:#1d5fd1;background:#e8f0ff;border-radius:6px;padding:2px 8px;align-self:flex-start}
+.pf.pin{border-color:#f5b87a}.pstat{font-size:11.5px;color:#1d5fd1;background:#e8f0ff;border-radius:6px;padding:2px 8px;align-self:flex-start}
 .foot{display:flex;justify-content:space-between;align-items:center}.res{font-size:12px;color:#1d5fd1;font-weight:500}.res:hover{text-decoration:underline}.acts{display:flex;gap:2px}
 .tag.pl{background:#fff1e0;color:#b45309;margin-left:4px}.opt{color:var(--mute);font-weight:400}
 .nb{background:none;border:0;color:var(--mute);cursor:pointer;padding:3px;border-radius:6px}.nb:hover{background:#eef3fc;color:#1d5fd1}
@@ -189,7 +189,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 .fbox{width:min(560px,100%)}.kpis.fk{grid-template-columns:repeat(2,1fr)}
 .kb{margin:0 0 12px;font-size:12.5px;color:var(--mute)}.kb summary{cursor:pointer;font-weight:600;color:var(--text)}.kb ul{margin:6px 0 0;padding-left:18px}.kb li{margin:4px 0}
 kbd{background:#eef3fb;border:1px solid #c5d2ea;border-bottom-width:2px;border-radius:5px;padding:0 5px;font:11.5px ui-monospace,Consolas,monospace;color:var(--text)}
-.grid.compact{grid-template-columns:1fr;gap:8px}.compact .pf{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 14px}.compact .pf .top{flex:1 1 220px}.compact .pf p{display:none}.compact .pf .btn{width:auto;flex:0 0 190px}.compact .pf .foot{flex:0 0 auto;gap:8px}.compact .stat{align-self:center}.compact .add{min-height:0;flex-direction:row;gap:10px}
+.grid.compact{grid-template-columns:1fr;gap:8px}.compact .pf{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 14px}.compact .pf .top{flex:1 1 220px}.compact .pf p{display:none}.compact .pf .btn{width:auto;flex:0 0 190px}.compact .pf .foot{flex:0 0 auto;gap:8px}.compact .pstat{align-self:center}.compact .add{min-height:0;flex-direction:row;gap:10px}
 .tr{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:12.5px;margin-top:8px}.tr small{text-align:right;color:var(--mute)}
 .memo{padding:14px;margin-top:12px}.mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mh small{margin-left:auto;color:var(--mute)}
 .code{margin:10px 0;padding:12px 14px;border-radius:10px;background:#0f1b38;color:#e9eefa;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}.code code{font:inherit}
@@ -235,6 +235,33 @@ kbd{background:#eef3fb;border:1px solid #c5d2ea;border-bottom-width:2px;border-r
 .num{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe9d1;color:#c2570c;display:grid;place-items:center;font-weight:700;font-size:13px}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:8px 0 10px}.legend div{display:flex;align-items:center;gap:8px;font-size:12.5px}.legend .i{color:var(--mute)}
 .wbox{width:min(520px,100%)}.wbox .mb{margin-top:16px}
+
+/* ---- v1.2 : rendu des statistiques ---- */
+.stat{padding:16px 18px;gap:14px}.stats .ico{width:46px;height:46px}.stat small{font-weight:500}.stat strong{font-variant-numeric:tabular-nums}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}.shead .sub{font-size:12.5px}
+.kpis{gap:12px}.kpis>div{text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:2px;background:var(--panel);min-width:0}.kpis .kh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.kpis .kic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center}.kpis .kic .i{width:16px;height:16px}
+.kpis strong{font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}.kpis small{font-size:12.5px;font-weight:500}.kpis em{font-style:normal;font-size:11.5px;color:var(--mute);opacity:.85}
+.sec{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sh span{font-weight:500;color:var(--mute);font-size:12px}
+.tgoal{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.tgoal b{font-size:20px;font-variant-numeric:tabular-nums}.tgoal small{color:var(--mute);font-size:12.5px}
+.chipok{font-size:11.5px;font-weight:600;color:#0b7a57;background:#dcf5ea;border-radius:999px;padding:2px 9px}
+.gbar{position:relative;height:10px;background:#e8edf5;border-radius:9px}.gbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#fb923c,#ea580c)}
+.trs{margin-top:12px}.tr{grid-template-columns:120px 1fr 92px}.tr .bar{height:8px;margin:0}.tr small b{color:var(--text);font-weight:600}
+.wchart{display:grid;grid-template-columns:40px 1fr;gap:8px;height:170px}.wy{display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;color:var(--mute);text-align:right;padding-bottom:36px}
+.wplot{position:relative;display:flex;gap:10px;padding-bottom:36px;background:repeating-linear-gradient(to top,transparent 0,transparent calc((100% - 36px)/7 - 1px),#edf1f7 calc((100% - 36px)/7 - 1px),#edf1f7 calc((100% - 36px)/7)) top/100% calc(100% - 36px) no-repeat;border-bottom:0}
+.wplot::after{content:"";position:absolute;left:0;right:0;bottom:36px;border-top:1px solid #cfd8e8}
+.wavg{position:absolute;left:0;right:0;border-top:1.5px dashed #94a3b8;z-index:1}.wavg span{position:absolute;left:-40px;top:-8px;width:36px;text-align:right;white-space:nowrap;font-size:10px;font-size:10.5px;color:var(--mute);background:var(--panel);padding:0 4px}
+.wc{position:relative}.wb{position:relative}.wb span{max-width:38px;background:#fdba74;border-radius:7px 7px 2px 2px;position:relative}.wc.cur .wb span{background:linear-gradient(#fb923c,#ea580c)}
+.wb span b{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--text)}.wc small{position:absolute;bottom:-34px;left:0;right:0;text-align:center}.wc.cur small{color:var(--text);font-weight:600}
+.hm i{border-radius:3px;background:#e8edf5}.hm i.rs,.hleg i.rs{background:#c9d8f5}
+.hm i.l1,.hleg i.l1{background:#fed7aa}.hm i.l2,.hleg i.l2{background:#fdba74}.hm i.l3,.hleg i.l3{background:#f97316}.hm i.l4,.hleg i.l4{background:#c2410c}
+.hm{max-width:760px}.hmw{overflow-x:auto;scrollbar-width:thin}@media (max-width:640px){.hm{min-width:560px}}.hleg{gap:5px}.hleg em{font-style:normal;margin-left:10px}
+.rings>div{display:flex;flex-direction:column-reverse;align-items:center;gap:8px}.rings small{margin:0;min-height:2.6em;display:flex;align-items:flex-start;justify-content:center;font-weight:500}
+.ring span{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.ring span b{font-size:15px}.ring span em{font-style:normal;font-size:10.5px;color:var(--mute);font-weight:500}
+.det li{display:grid;grid-template-columns:22px minmax(0,1fr) auto 28px;gap:4px 12px;flex-wrap:nowrap}.det li>span:nth-child(3){margin:0}.det li .nt,.det li .nf{grid-column:2/-1;margin:0}.det li.empty{display:block}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}.wkd span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--mute)}
+.wkd i{width:100%;max-width:30px;aspect-ratio:1;border-radius:50%;background:#e8edf5}.wkd .v i{background:#f97316}.wkd .r i{background:#c9d8f5}.wkd .t i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--blue)}.wkd .f{opacity:.45}
+@media (max-width:860px){.tr{grid-template-columns:96px 1fr 80px}.wplot{gap:6px}}
 @media (max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr}}
 @media (max-width:860px){
 .bk{grid-template-columns:repeat(2,1fr)}.bcols{grid-template-columns:1fr}
@@ -278,15 +305,15 @@ main{padding:18px 14px 30px}
 
 <main id="accueil">
  <header class="hello">
-  <div><h1 id="greet">Bonjour !</h1><p>Ouvre une plateforme, pratique, puis clique sur <b>Marquer comme fait</b>. <button class="link" type="button" data-help>Comment ça marche ?</button></p></div>
+  <div><h1 id="greet">Bonjour !</h1><p>Ouvre une plateforme, pratique, puis clique sur <b>Marquer comme fait</b>. <button class="link" type="button" data-help>Comment ça marche ?</button></p></div>
   <div class="date" id="today"></div>
  </header>
 
  <section class="col" style="gap:0">
   <div class="stats">
    <div class="card stat"><div class="ico" style="background:#ffe9d1;color:#c2570c"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg></div><div><small>Série actuelle</small><strong><span id="streak" style="font-size:30px;color:var(--text);font-weight:700">0</span> <span id="streakU">jour</span></strong><em style="color:var(--amber)" id="streakMsg"></em></div></div>
-   <div class="card stat"><div class="ico" style="background:#d6f5e8;color:#0b7a57"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div><div style="flex:1"><small>Sites validés aujourd'hui</small><strong><span id="doneN" style="font-size:30px;color:var(--text);font-weight:700">0</span> <span id="tot">/ 12</span></strong><div class="bar"><i id="bar"></i></div><em id="left"></em></div></div>
-   <div class="card stat"><div class="ico" style="background:#dfe8ff;color:#2f55c9"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></div><div><small>Jours actifs ce mois</small><strong id="active">0</strong><em id="activeOf"></em></div></div>
+   <div class="card stat"><div class="ico" style="background:#d6f5e8;color:#0b7a57"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div><div style="flex:1"><small>Validés aujourd'hui</small><strong><span id="doneN" style="font-size:30px;color:var(--text);font-weight:700">0</span> <span id="tot">/ 12</span></strong><div class="bar"><i id="bar"></i></div><em id="left"></em></div></div>
+   <div class="card stat"><div class="ico" style="background:#dfe8ff;color:#2f55c9"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></div><div><small>Jours actifs ce mois</small><strong><span id="active" style="font-size:30px;font-weight:700">0</span></strong><em id="activeOf"></em></div></div>
   </div>
 
   <div class="two"><section class="card pad" id="sug" aria-live="polite"></section><section class="card pad" id="chal"></section></div>
@@ -307,17 +334,17 @@ main{padding:18px 14px 30px}
    <div class="card pad"><h3 style="margin:0;font-size:16px">Progression par domaine</h3><div class="rings" id="rings"></div></div>
    <div class="card pad tip">
     <h3><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg> Conseils du jour</h3>
-    <p>La régularité est plus importante que l'intensité. 1 site validé par jour = ta série reste active !</p>
+    <p>La régularité est plus importante que l'intensité. 1 site validé par jour = ta série reste active !</p>
     <div class="goal"><span><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> Objectif : <b id="gn">7</b> jours consécutifs</span><span id="goal"></span></div>
    </div>
   </div>
   <section class="card pad" id="planning" style="margin-top:20px"><h2 style="font-size:18px">Planning de la semaine</h2><p class="sub">Choisis les plateformes à viser chaque jour. Elles reçoivent une pastille « Prévu aujourd'hui ».</p><div class="pl" id="pl"></div></section>
-  <section class="card pad" id="statsdet" style="margin-top:20px"><h2 style="font-size:18px">Statistiques</h2>
+  <section class="card pad" id="statsdet" style="margin-top:20px"><div class="shead"><h2 style="font-size:18px">Statistiques</h2><p class="sub" id="sSince"></p></div>
    <div class="kpis" id="kpis"></div>
-   <h3 class="sh">Temps de la semaine</h3><div id="tw"></div>
-   <h3 class="sh">Jours validés par semaine (8 dernières semaines)</h3><div class="wk" id="wk"></div>
-   <h3 class="sh">Activité des 26 dernières semaines</h3><div class="hm" id="hm" role="img" aria-label="Carte d'activité des 26 dernières semaines"></div>
-   <div class="hmf"><span class="note" id="hmInfo"></span><span class="hleg">Moins <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus</span></div></section>
+   <div class="sec"><h3 class="sh">Temps de cette semaine</h3><div id="tw"></div></div>
+   <div class="sec"><h3 class="sh">Jours validés par semaine <span>8 dernières semaines</span></h3><div class="wchart"><div class="wy"><span>7</span><span>0</span></div><div class="wplot" id="wk"></div></div></div>
+   <div class="sec"><h3 class="sh">Activité <span>26 dernières semaines</span></h3><div class="hmw" id="hmw"><div class="hm" id="hm" role="img" aria-label="Carte d'activité des 26 dernières semaines"></div></div>
+   <div class="hmf"><span class="note" id="hmInfo"></span><span class="hleg">Moins <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus <em>Repos</em> <i class="rs"></i></span></div></div></section>
   <section class="card pad" id="bilan" style="margin-top:20px">
    <div class="phead2"><div><h2 style="font-size:18px">Bilan hebdomadaire</h2><p class="sub" id="bRange"></p></div>
     <div class="bnav"><button class="tool" id="bPrev" type="button" aria-label="Semaine précédente"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><select id="bSel" aria-label="Semaine"><option value="0">Cette semaine</option><option value="1">Semaine dernière</option><option value="2">Il y a 2 semaines</option><option value="3">Il y a 3 semaines</option><option value="4">Il y a 4 semaines</option></select><button class="tool" id="bNext" type="button" aria-label="Semaine suivante"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
@@ -372,7 +399,7 @@ main{padding:18px 14px 30px}
   </div>
  </section>
  <footer class="lfoot">
-  <span>© 2026 Flo-Programmation · SkillForge v1.1.0 · Licence MIT</span>
+  <span>© 2026 Flo-Programmation · SkillForge v1.2.0 · Licence MIT</span>
   <nav aria-label="Informations légales"><button type="button" data-legal="mentions">Mentions légales</button><button type="button" data-legal="privacy">Confidentialité</button><button type="button" data-legal="credits">Crédits</button><button type="button" data-help>Aide</button><a href="https://github.com/Flo-Programmation/SkillForge" target="_blank" rel="noopener noreferrer">Code source</a></nav>
  </footer>
 </main>
@@ -444,7 +471,7 @@ main{padding:18px 14px 30px}
     <li>Logos des plateformes : Simple Icons, licence CC0 1.0. Les marques restent la propriété de leurs détenteurs.</li>
     <li>Veille : CERT-FR (ANSSI), RadioCSIRT, NCSC, Security Affairs, Journal du Net. Chaque résumé renvoie vers sa source.</li>
    </ul>
-   <p><small>SkillForge v1.1.0</small></p>
+   <p><small>SkillForge v1.2.0</small></p>
   </section>
  </div>
 </div></div>
@@ -616,7 +643,7 @@ function renderGrid(){
    <span><b>${esc(p[1])}</b><span class="tag">${esc(p[2])}</span>${pl.includes(p[0])?`<span class="tag pl">Prévu aujourd'hui</span>`:""}${fg(p[0])}</span>
   </a>
   <p>${esc(p[3])}</p>
-  ${p[7]?`<span class="stat">${esc(p[7])}</span>`:""}
+  ${p[7]?`<span class="pstat">${esc(p[7])}</span>`:""}
   ${reord?`<div class="mv"><button type="button" data-mv="-1"${i===0?" disabled":""} aria-label="Déplacer ${esc(p[1])} vers l'avant"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><span class="grip" aria-hidden="true"><svg class="i"><use href="#i-grip"/></svg></span><button type="button" data-mv="1"${i===ids.length-1?" disabled":""} aria-label="Déplacer ${esc(p[1])} vers l'arrière"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>`:`<button class="btn ${isDone(p[0])?"ok":""}" data-id="${p[0]}" aria-pressed="${isDone(p[0])}">${isDone(p[0])?"✓ Déjà visité aujourd'hui":"Marquer comme fait"}</button>
   <div class="foot">${p[8]?`<a class="res" data-pf="${p[0]}" href="${esc(p[8])}" target="_blank" rel="noopener noreferrer">Reprendre ›</a>`:"<span></span>"}<span class="acts">
    <button class="tb" type="button" data-fi="${p[0]}" aria-label="Fiche de ${esc(p[1])}" title="Fiche détaillée"><svg class="i" aria-hidden="true"><use href="#i-chartline"/></svg></button>
@@ -631,7 +658,7 @@ function renderRings(){
  const C=2*Math.PI*34;
  $("rings").innerHTML=domains().map(([c,n,col])=>{
   const tot=P.filter(p=>p[2]===c).length,dn=P.filter(p=>p[2]===c&&isDone(p[0])).length,f=tot?dn/tot:0;
-  return `<div><small>${n}</small><div class="ring"><svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="34" fill="none" stroke="#e3e9f5" stroke-width="7"/><circle cx="39" cy="39" r="34" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${f*C} ${C}"/></svg><span>${dn} / ${tot}</span></div></div>`}).join("");
+  return `<div><small>${n}</small><div class="ring" role="img" aria-label="${n} : ${dn} sur ${tot}"><svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="34" fill="none" stroke="#e8edf5" stroke-width="7"/>${dn?`<circle cx="39" cy="39" r="34" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${f*C} ${C}"/>`:""}</svg><span><b>${dn}/${tot}</b><em>${Math.round(f*100)} %</em></span></div></div>`}).join("");
 }
 function renderCal(){
  $("mlabel").textContent=MOIS[vm]+" "+vy;
@@ -664,13 +691,13 @@ function renderTags(){$("tgL").innerHTML=S.tags.map((t,i)=>`<span class="chip" s
 function render(){
  fillTags();
  const h=now.getHours();
- $("greet").textContent=(h<18?"Bonjour":"Bonsoir")+(S.ui.name?" "+S.ui.name:"")+" !";if(document.activeElement!==$("gN"))$("gN").value=S.ui.name;
+ $("greet").textContent=(h<18?"Bonjour":"Bonsoir")+(S.ui.name?" "+S.ui.name:"")+" !";if(document.activeElement!==$("gN"))$("gN").value=S.ui.name;
  $("today").textContent=fmt(tk);
  const s=streak(),n=day(tk).length;
  $("streak").textContent=s;$("streakU").textContent=s>1?"jours":"jour";
- $("streakMsg").textContent=s?(ok(tk)?"Continue comme ça !":isRest(tk)?"Jour de repos : série protégée":"Objectif du jour : "+n+" / "+S.goal.daily):"Valide un site pour démarrer";
+ $("streakMsg").textContent=s?(ok(tk)?"Continue comme ça !":isRest(tk)?"Jour de repos : série protégée":"Objectif du jour : "+n+" / "+S.goal.daily):"Valide un site pour démarrer";
  $("doneN").textContent=n;$("bar").style.width=(n/(P.length||1)*100)+"%";$("tot").textContent="/ "+P.length;
- $("left").textContent=!P.length?"Ajoute une vignette avec + pour commencer.":n===P.length?"Tout est validé, bravo !":"Il te reste "+(P.length-n)+" plateforme"+(P.length-n>1?"s":"")+" !";
+ $("left").textContent=!P.length?"Ajoute une vignette avec + pour commencer.":n===P.length?"Tout est validé, bravo !":"Il te reste "+(P.length-n)+" plateforme"+(P.length-n>1?"s":"")+" !";
  const pre=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-";
  $("active").textContent=Object.keys(S.days).filter(k=>k.startsWith(pre)&&ok(k)).length+(Object.keys(S.days).filter(k=>k.startsWith(pre)&&ok(k)).length>1?" jours":" jour");
  $("activeOf").textContent="Sur "+now.getDate()+" jour"+(now.getDate()>1?"s":"");
@@ -761,20 +788,23 @@ function renderStats(){
  const keys=Object.keys(S.days).filter(ok).sort();let best=0,run=0,prev=null;
  const all=[...new Set(keys.concat(Object.keys(S.rest)))].sort();for(const k of all){const[y,m,d]=k.split("-").map(Number),t=Date.UTC(y,m-1,d);if(prev===null||t-prev!==864e5)run=0;prev=t;if(ok(k))run++;best=Math.max(best,run)}
  let tot=0,mins=0;for(const k in S.days)for(const e of S.days[k]){tot++;mins+=e.m||0}
- $("kpis").innerHTML=[[keys.length,"jours validés"],[best,"meilleure série"],[tot,"sessions"],[fmtMin(mins),"temps noté"]].map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join("");
+ const fk=Object.keys(S.days).sort()[0],span=fk?daysSince(fk)+1:0,cur=streak();
+ $("sSince").textContent=fk?"Depuis le "+fmt(fk).replace(/^\S+ /,"")+" ("+span+" jours)":"Valide une première session pour remplir cette section.";
+ const K=[[keys.length,"jours validés",span?Math.round(keys.length/span*100)+" % des jours":"",["#d6f5e8","#0b7a57","i-check"]],[best+" j","meilleure série","série actuelle : "+cur+" j",["#ffe9d1","#c2570c","i-flame"]],[tot,"sessions",keys.length?(tot/keys.length).toFixed(1).replace(".",",")+" par jour actif":"",["#dfe8ff","#2f55c9","i-list"]],[fmtMin(mins),"temps noté",tot?fmtMin(Math.round(mins/tot))+" par session":"",["#ede5ff","#6d3fd1","i-timer"]]];
+ $("kpis").innerHTML=K.map(([v,l,sub,[bg,fg,ic]])=>`<div><span class="kh"><span class="kic" style="background:${bg};color:${fg}"><svg class="i" aria-hidden="true"><use href="#${ic}"/></svg></span><small>${l}</small></span><strong>${v}</strong><em>${sub||"&nbsp;"}</em></div>`).join("");
  const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate());mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
- let wk="";for(let w=7;w>=0;w--){const s=new Date(mon);s.setDate(s.getDate()-7*w);let c=0;for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);if(ok(key(d)))c++}
-  wk+=`<div class="wc"><div class="wb"><span style="height:${c/7*100}%"></span></div><small><b>${c}</b></small><small>${pad(s.getDate())}/${pad(s.getMonth()+1)}</small></div>`}
- $("wk").innerHTML=wk;
+ let wk="",sum=0;for(let w=7;w>=0;w--){const s=new Date(mon);s.setDate(s.getDate()-7*w);let c=0;for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);if(ok(key(d)))c++}
+  sum+=c;wk+=`<div class="wc${w?"":" cur"}" title="Semaine du ${pad(s.getDate())}/${pad(s.getMonth()+1)} : ${c} jour${c>1?"s":""} validé${c>1?"s":""}"><div class="wb"><span style="height:${Math.max(c/7*100,1.5)}%"><b>${c}</b></span></div><small>${w?pad(s.getDate())+"/"+pad(s.getMonth()+1):"Cette sem."}</small></div>`}
+ const av=sum/8;$("wk").innerHTML=wk+(av?`<div class="wavg" style="bottom:calc(36px + (100% - 36px) * ${av/7})"><span title="Moyenne sur 8 semaines">ø ${av.toFixed(1).replace(".",",")}</span></div>`:"");
  const cols=["30px"],cells=[],MS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];let c=1,act=0;
  for(let w=25;w>=0;w--){const s=new Date(mon);s.setDate(s.getDate()-7*w);const wi=25-w,ds=[];let nm=false;
   for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);ds.push(d);if(d.getDate()===1)nm=true}
   if(wi>0&&nm){cols.push("10px");c++}
   cols.push("minmax(0,1fr)");c++;
   if(wi===0||nm){const md=ds.find(d=>d.getDate()===1)||s;cells.push(`<span class="hl" style="grid-column:${c};grid-row:1">${MS[md.getMonth()]}</span>`)}
-  ds.forEach((d,i)=>{const k=key(d),n=day(k).length;if(ok(k))act++;cells.push(`<i class="${d>now?"f":n?"l"+Math.min(4,Math.ceil(n/3)):""}${k===tk?" td":""}" style="grid-column:${c};grid-row:${i+2}" title="${fmt(k)} : ${n} session${n>1?"s":""}"></i>`)})}
+  ds.forEach((d,i)=>{const k=key(d),n=day(k).length;if(ok(k))act++;cells.push(`<i class="${d>now?"f":n?"l"+Math.min(4,n):S.rest[k]?"rs":""}${k===tk?" td":""}" style="grid-column:${c};grid-row:${i+2}" title="${fmt(k)} : ${n?n+" session"+(n>1?"s":""):S.rest[k]?"repos":"aucune session"}"></i>`)})}
  ["Lun","Mer","Ven"].forEach((l,i)=>cells.push(`<span class="hd" style="grid-column:1;grid-row:${i*2+2}">${l}</span>`));
- $("hm").style.gridTemplateColumns=cols.join(" ");$("hm").innerHTML=cells.join("");
+ $("hm").style.gridTemplateColumns=cols.join(" ");$("hm").innerHTML=cells.join("");$("hmw").scrollLeft=1e5;
  $("hmInfo").textContent=act+" jour"+(act>1?"s":"")+" validé"+(act>1?"s":"")+" sur 26 semaines";
 }
 $("dlist").addEventListener("click",e=>{
@@ -808,7 +838,7 @@ function timerRender(){
  if(!t){bar.classList.add("hide");closeFocus();return}
  const p=P.find(x=>x[0]===t.id);if(!p){S.timer=null;save();bar.classList.add("hide");return}
  bar.classList.remove("hide");$("tName").textContent=p[1];$("tGoal").value=String(t.goal||0);
- const upd=()=>{const s=Math.max(0,Math.floor((Date.now()-t.start)/1000)),g=(t.goal||0)*60;$("tTime").textContent=pad(Math.floor(s/60))+":"+pad(s%60);$("tState").textContent=g?(s>=g?"Objectif atteint, bravo !":"Objectif "+t.goal+" min"):"Session libre";bar.classList.toggle("done",!!g&&s>=g);focusUpd(s,g)};
+ const upd=()=>{const s=Math.max(0,Math.floor((Date.now()-t.start)/1000)),g=(t.goal||0)*60;$("tTime").textContent=pad(Math.floor(s/60))+":"+pad(s%60);$("tState").textContent=g?(s>=g?"Objectif atteint, bravo !":"Objectif "+t.goal+" min"):"Session libre";bar.classList.toggle("done",!!g&&s>=g);focusUpd(s,g)};
  upd();tick=setInterval(upd,1000);
 }
 function startTimer(id){S.timer={id,start:Date.now(),goal:0};save();timerRender();renderGrid()}
@@ -850,11 +880,11 @@ function renderToday(){
   const c=cnt[p[2]]||0;if(c===mn){s+=3;r.push(p[2]+" à rééquilibrer ("+c+" session"+(c>1?"s":"")+" cette semaine)")}
   if(S.pins.includes(p[0])){s+=2;r.push("Épinglée")}
   return[p,s,r]}).sort((a,b)=>b[1]-a[1]).slice(0,3);
- $("sug").innerHTML=`<h3 class="ch">${`<svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>`} Suggestions du jour</h3>`+(sc.length?`<ul class="sg">`+sc.map(([p,s,r])=>`<li>${logo(p)}<div><b>${esc(p[1])}</b><small>${esc(r.slice(0,2).join(" · ")||"À ton rythme")}</small></div><a class="btn sm" data-pf="${p[0]}" href="${esc(p[4])}" target="_blank" rel="noopener noreferrer">Ouvrir</a><button class="btn sm" type="button" data-sd="${p[0]}">Fait</button></li>`).join("")+`</ul>`:`<p class="note">${P.length?"Tout est validé aujourd'hui, bravo !":"Ajoute une plateforme pour recevoir des suggestions."}</p>`);
+ $("sug").innerHTML=`<h3 class="ch">${`<svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>`} Suggestions du jour</h3>`+(sc.length?`<ul class="sg">`+sc.map(([p,s,r])=>`<li>${logo(p)}<div><b>${esc(p[1])}</b><small>${esc(r.slice(0,2).join(" · ")||"À ton rythme")}</small></div><a class="btn sm" data-pf="${p[0]}" href="${esc(p[4])}" target="_blank" rel="noopener noreferrer">Ouvrir</a><button class="btn sm" type="button" data-sd="${p[0]}">Fait</button></li>`).join("")+`</ul>`:`<p class="note">${P.length?"Tout est validé aujourd'hui, bravo !":"Ajoute une plateforme pour recevoir des suggestions."}</p>`);
  const dm=S.memos.filter(m=>m.rev&&(!m.due||m.due<=tk)).slice(0,3);
  if(dm.length)$("sug").insertAdjacentHTML("beforeend",`<h3 class="ch" style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="#i-notebook"/></svg> Mémos à revoir</h3><ul class="sg">${dm.map(m=>`<li><div><b>${esc(m.title)}</b><small>Révision ${m.st+1} / ${REV.length} · ${esc(m.tag)}</small></div><button class="btn sm" type="button" data-rvr="${esc(m.id)}">Reporter</button><button class="btn sm pri" type="button" data-rvu="${esc(m.id)}">Revu</button></li>`).join("")}</ul>`);
  const di=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5-4)/7),c=CH[((di%CH.length)+CH.length)%CH.length],v=Math.min(c[1],c[2](weekData(0))),done=v>=c[1],left=7-((now.getDay()+6)%7);
- $("chal").innerHTML=`<h3 class="ch">${`<svg class="i" aria-hidden="true"><use href="#i-target"/></svg>`} Défi de la semaine</h3><p class="chq">${c[0]}</p><div class="bar"><i style="width:${v/c[1]*100}%;background:#f97316"></i></div><p class="note">${v} / ${c[1]}${c[3]?" "+c[3]:""} · ${done?"Défi relevé, bravo !":"encore "+left+" jour"+(left>1?"s":"")+" pour y arriver"}</p>`;
+ $("chal").innerHTML=`<h3 class="ch">${`<svg class="i" aria-hidden="true"><use href="#i-target"/></svg>`} Défi de la semaine</h3><p class="chq">${c[0]}</p><div class="bar"><i style="width:${v/c[1]*100}%;background:#f97316"></i></div><p class="note">${v} / ${c[1]}${c[3]?" "+c[3]:""} · ${done?"Défi relevé, bravo !":"encore "+left+" jour"+(left>1?"s":"")+" pour y arriver"}</p><div class="wkd" aria-label="Jours de cette semaine">${[...Array(7)].map((_,i)=>{const d=new Date(weekStart(0));d.setDate(d.getDate()+i);const k=key(d);return `<span class="${ok(k)?"v":S.rest[k]?"r":""}${k===tk?" t":""}${k>tk?" f":""}" title="${fmt(k)}"><i></i>${"LMMJVSD"[i]}</span>`}).join("")}</div>`;
 }
 const REV=[1,3,7,21];
 const addDays=(k,n)=>{const[y,m,d]=k.split("-").map(Number);return key(new Date(y,m-1,d+n))};
@@ -898,7 +928,7 @@ function openFiche(id){
  const mins=rows.reduce((a,r)=>a+(r[1].m||0),0),timed=rows.filter(r=>r[1].m).length,lv=rows.length?rows[0][0]:null,mon=weekStart(0),wk=[];
  for(let w=7;w>=0;w--){const s=new Date(mon);s.setDate(s.getDate()-7*w);let c=0;for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);if(day(key(d)).some(e=>e.id===id))c++}wk.push([s,c])}
  const mx=Math.max(1,...wk.map(x=>x[1])),rs=S.res[id]||[];
- $("fic").innerHTML=`<div style="display:flex;gap:12px;align-items:center">${logo(p)}<div><h3 id="fit" style="margin:0;font-size:18px">${esc(p[1])}</h3><span class="tag">${esc(p[2])}</span>${p[7]?` <span class="stat">${esc(p[7])}</span>`:""}</div></div>
+ $("fic").innerHTML=`<div style="display:flex;gap:12px;align-items:center">${logo(p)}<div><h3 id="fit" style="margin:0;font-size:18px">${esc(p[1])}</h3><span class="tag">${esc(p[2])}</span>${p[7]?` <span class="pstat">${esc(p[7])}</span>`:""}</div></div>
  <p class="sub" style="margin:10px 0">${esc(p[3])}</p>
  <div class="kpis fk"><div><strong>${rows.length}</strong><small>sessions</small></div><div><strong>${mins?fmtMin(mins):"–"}</strong><small>temps noté</small></div><div><strong>${timed?fmtMin(Math.round(mins/timed)):"–"}</strong><small>durée moyenne</small></div><div><strong>${lv?daysSince(lv)+" j":"–"}</strong><small>depuis la dernière visite</small></div></div>
  <h3 class="sh">Jours de visite par semaine</h3><div class="wk" style="height:90px">${wk.map(([s,c])=>`<div class="wc"><div class="wb"><span style="height:${c/mx*100}%"></span></div><small><b>${c}</b></small></div>`).join("")}</div>
@@ -925,8 +955,8 @@ document.addEventListener("keydown",e=>{
   if(k==="e"){openModal(id);return}if(k==="i"){openFiche(id);return}}
  if(k==="n"){e.preventDefault();openModal()}else if(k==="c")$("compact").click();else if(k==="r")$("reorder").click();else if(k==="/"){e.preventDefault();$("vq").focus()}else if(k==="f"&&S.timer)openFocus()});
 function renderTime(){const w=weekData(0),g=S.goal.hours*60,mx=Math.max(1,...Object.values(w.catM));
- const rows=domains().filter(d=>w.catM[d[0]]).map(d=>`<div class="tr"><span>${esc(d[1])}</span><div class="bar"><i style="width:${w.catM[d[0]]/mx*100}%;background:${d[2]}"></i></div><small>${fmtMin(w.catM[d[0]])}</small></div>`).join("");
- $("tw").innerHTML=`<p class="note" style="margin:0 0 6px"><b>${fmtMin(w.mins)}</b>${g?" / "+fmtMin(g)+" visées"+(w.mins>=g?" · objectif atteint !":""):" · aucun objectif défini (réglage dans les paramètres)"}</p>${g?`<div class="bar"><i style="width:${Math.min(100,w.mins/g*100)}%;background:#f97316"></i></div>`:""}${rows?`<div class="trs">${rows}</div>`:'<p class="note">Aucune durée notée cette semaine. Utilise le chrono ou une note de session.</p>'}`}
+ const rows=domains().filter(d=>w.catM[d[0]]).map(d=>`<div class="tr"><span>${esc(d[1])}</span><div class="bar"><i style="width:${w.catM[d[0]]/mx*100}%;background:${d[2]}"></i></div><small><b>${fmtMin(w.catM[d[0]])}</b> · ${Math.round(w.catM[d[0]]/Math.max(1,w.mins)*100)} %</small></div>`).join("");
+ $("tw").innerHTML=`<div class="tgoal"><span><b>${fmtMin(w.mins)}</b> <small>${g?"sur "+fmtMin(g)+" visées":"aucun objectif (réglage dans Paramètres)"}</small></span>${g?(w.mins>=g?'<span class="chipok">Objectif atteint</span>':`<small>encore ${fmtMin(g-w.mins)}</small>`):""}</div>${g?`<div class="gbar" role="img" aria-label="${Math.round(w.mins/g*100)} % de l'objectif"><i style="width:${Math.min(100,w.mins/g*100)}%"></i></div>`:""}${rows?`<div class="trs">${rows}</div>`:'<p class="note">Aucune durée notée cette semaine. Utilise le chrono ou une note de session.</p>'}`}
 $("gH").addEventListener("change",()=>{S.goal.hours=+$("gH").value;fixS();save();render()});
 function renderMemos(){
  const q=norm($("mq").value).split(/\s+/).filter(Boolean),f=$("mFil").value;

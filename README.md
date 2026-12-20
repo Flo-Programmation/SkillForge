@@ -4,6 +4,8 @@ Tableau de bord gratuit pour pratiquer un peu chaque jour sur tes plateformes d'
 
 ![Aperçu de SkillForge](docs/apercu.png)
 
+![Statistiques](docs/statistiques.png)
+
 **Essayer en ligne :** https://flo-programmation.github.io/SkillForge/
 
 ## Télécharger et utiliser
