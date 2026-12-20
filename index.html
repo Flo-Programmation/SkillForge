@@ -381,7 +381,7 @@ kbd{background:#eef3fb;border:1px solid #c5d2ea;border-bottom-width:2px;border-r
 @media (max-width:860px){.tw{grid-template-columns:1fr;gap:20px}.twleg{grid-template-columns:1fr}.twdays{gap:6px;height:130px}}
 
 /* ---- v1.5 ---- */
-main{grid-template-rows:auto auto 1fr}.wide{grid-column:1/-1;display:flex;flex-direction:column;gap:20px}.wide>section{margin-top:0!important}
+.wide{grid-column:1/-1;display:flex;flex-direction:column;gap:20px}
 /* barre plateformes */
 .pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}.pbar .vsearch{flex:0 1 210px;min-width:160px;margin:0}.pbar .vsearch input{padding:9px 0}
 .pchips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;order:-1}.pchips::-webkit-scrollbar{display:none}
@@ -453,6 +453,9 @@ main{grid-template-rows:auto auto 1fr}.wide{grid-column:1/-1;display:flex;flex-d
 .dedit code{color:#be185d}.dedit{position:relative}.dedit.isempty::before{content:"Écris ta fiche ici. Tape # puis Espace pour un titre, - pour une liste, [] pour une tâche.";position:absolute;left:52px;top:42px;right:52px;color:#9aa6bd;pointer-events:none}.dedit:empty::before{content:none}@media (max-width:860px){.dedit.isempty::before{left:18px;top:22px;right:18px}}
 @media (max-width:1180px){.wide{gap:20px}}
 @media (max-width:860px){.prog .pgrid{grid-template-columns:1fr}.bhero{grid-template-columns:1fr}.bgrid3{grid-template-columns:1fr}.mx{grid-template-columns:minmax(0,1fr)}.mmain{min-width:0}.mside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 8px}.mside .mnav{white-space:nowrap;width:auto}.msh{display:none}.mfo .mfe{display:none!important}.dhint{display:none}#pSort{margin-left:0}.docs .tag:not(.rv),.docs em{display:none}.pbar .vsearch{flex:1 1 100%}}
+.rcol{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfd8e8 transparent;padding:2px 6px 2px 2px;margin:-2px -6px -2px -2px;border-radius:14px}.rcol::-webkit-scrollbar{width:6px}.rcol::-webkit-scrollbar-thumb{background:#cfd8e8;border-radius:9px}
+@media (min-width:1181px){.lfoot{grid-column:1}}
+@media (max-width:1180px){.rcol{position:static;max-height:none;overflow:visible;margin:0;padding:0}}
 @media (max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr}}
 @media (max-width:860px){
 .bk{grid-template-columns:repeat(2,1fr)}.bcols{grid-template-columns:1fr}
@@ -523,26 +526,6 @@ main{padding:18px 14px 30px}
    <div class="pgrid"><div id="rings" class="ptoday"></div><div class="pradar" id="radar"></div></div>
   </section>
   <div id="pl" hidden></div>
- </section>
-
- <section class="col">
-  <div class="card pad cal" id="calendrier">
-   <h2>Calendrier</h2>
-   <div class="cnav"><button id="prev" aria-label="Mois précédent">‹</button><b id="mlabel" style="font-weight:600"></b><button id="next" aria-label="Mois suivant">›</button></div>
-   <div class="cg" id="cg"></div>
-   <div class="leg"><span><i style="background:#f97316"></i>Jour validé</span><span><i style="border:2px solid var(--blue)"></i>Aujourd'hui</span><span><i style="background:#d5deee"></i>Non validé</span><span><svg class="i snowi" aria-hidden="true"><use href="#i-snow"/></svg>Repos</span></div>
-  </div>
-  <div class="card pad det">
-   <div class="dtop"><div><h2>Détails du jour</h2><p class="sub" id="dlabel"></p></div><span id="dbadge"></span></div>
-   <div id="dsum"></div>
-   <ul id="dlist" class="tll"></ul>
-   <div class="rest"><button class="tool" id="restBtn" type="button"></button><p class="note" id="restMsg"></p></div>
-   <button class="link" id="back" hidden>Revenir à aujourd'hui</button>
-  </div>
-  <section class="card pad pal" id="pal" aria-labelledby="palt"></section>
-  <span id="gn" hidden></span><span id="goal" hidden></span>
- </section>
- <div class="wide">
   <section class="card pad" id="statsdet" style="margin-top:20px"><div class="shead"><h2 style="font-size:18px">Statistiques</h2><p class="sub" id="sSince"></p></div>
    <div class="kpis" id="kpis"></div>
    <div class="sec"><h3 class="sh">Temps de cette semaine</h3><div id="tw"></div></div>
@@ -560,9 +543,27 @@ main{padding:18px 14px 30px}
     <div class="tools"><button class="tool" id="mRev" type="button"><svg class="i" aria-hidden="true"><use href="#i-brain"/></svg><span id="mRevL">Réviser</span></button><button id="fdNew" type="button" hidden></button><button class="tool pri" id="mNew" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Fiche</span></button></div></div>
    <div class="mtools"><div class="vsearch"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="mq" type="search" autocomplete="off" placeholder="Chercher dans toutes les fiches" aria-label="Rechercher dans les mémos"></div><select id="mFil" hidden aria-hidden="true"></select></div>
    <p class="note" id="mCount" aria-live="polite"></p><div id="ml"></div></section>
- </div>
+ </section>
+
+ <section class="col rcol" id="rcol">
+  <div class="card pad cal" id="calendrier">
+   <h2>Calendrier</h2>
+   <div class="cnav"><button id="prev" aria-label="Mois précédent">‹</button><b id="mlabel" style="font-weight:600"></b><button id="next" aria-label="Mois suivant">›</button></div>
+   <div class="cg" id="cg"></div>
+   <div class="leg"><span><i style="background:#f97316"></i>Jour validé</span><span><i style="border:2px solid var(--blue)"></i>Aujourd'hui</span><span><i style="background:#d5deee"></i>Non validé</span><span><svg class="i snowi" aria-hidden="true"><use href="#i-snow"/></svg>Repos</span></div>
+  </div>
+  <div class="card pad det">
+   <div class="dtop"><div><h2>Détails du jour</h2><p class="sub" id="dlabel"></p></div><span id="dbadge"></span></div>
+   <div id="dsum"></div>
+   <ul id="dlist" class="tll"></ul>
+   <div class="rest"><button class="tool" id="restBtn" type="button"></button><p class="note" id="restMsg"></p></div>
+   <button class="link" id="back" hidden>Revenir à aujourd'hui</button>
+  </div>
+  <section class="card pad pal" id="pal" aria-labelledby="palt"></section>
+  <span id="gn" hidden></span><span id="goal" hidden></span>
+ </section>
  <footer class="lfoot">
-  <span>© 2026 Flo-Programmation · SkillForge v1.5.0 · Licence MIT</span>
+  <span>© 2026 Flo-Programmation · SkillForge v1.6.0 · Licence MIT</span>
   <nav aria-label="Informations légales"><button type="button" data-legal="mentions">Mentions légales</button><button type="button" data-legal="privacy">Confidentialité</button><button type="button" data-legal="credits">Crédits</button><button type="button" data-help>Aide</button><a href="https://github.com/Flo-Programmation/SkillForge" target="_blank" rel="noopener noreferrer">Code source</a></nav>
  </footer>
 </main>
@@ -635,7 +636,7 @@ main{padding:18px 14px 30px}
     <li>Logos des plateformes : Simple Icons, licence CC0 1.0. Les marques restent la propriété de leurs détenteurs.</li>
     
    </ul>
-   <p><small>SkillForge v1.5.0</small></p>
+   <p><small>SkillForge v1.6.0</small></p>
   </section>
  </div>
 </div></div>
@@ -1682,6 +1683,7 @@ const _dInfo=dInfo;dInfo=function(m){_dInfo(m);const w=($("dBody").innerText||""
 try{localStorage.removeItem("skillforge-news")}catch(e){}
 render();
 
+
 /* ---- v1.1 : aide, accueil, informations légales, menu actif, sauvegarde fichier ---- */
 (function(){
  const open=(m,f)=>{lastF=document.activeElement;$(m).classList.remove("hide");(f?$(f):$(m).querySelector("button,input"))?.focus()};
@@ -1703,7 +1705,7 @@ render();
  const links=[...document.querySelectorAll("aside nav a[href^='#']:not([data-settings])")],secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
  let spyLock=0;links.forEach(a=>a.addEventListener("click",()=>{spyLock=Date.now()}));
  function spy(){if(Date.now()-spyLock<900)return;let cur=links[0],best=-Infinity;const y=Math.min(140,innerHeight*0.25);
-  links.forEach(a=>{const h=a.getAttribute("href"),el=document.querySelector(h);if(!el||h==="#accueil")return;const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>0&&r.top>best){best=r.top;cur=a}});
+  links.forEach(a=>{const h=a.getAttribute("href"),el=document.querySelector(h);if(!el||h==="#accueil"||(h==="#calendrier"&&innerWidth>1180))return;const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>0&&r.top>best){best=r.top;cur=a}});
   links.forEach(a=>{a.classList.toggle("on",a===cur);if(a===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
  let raf=0;addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;spy()})},{passive:true});
  /* Sauvegarde en fichier */
